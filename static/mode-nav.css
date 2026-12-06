@@ -1,0 +1,93 @@
+#workspace-drawer .drawer-layout>nav:not(.workspace-switch){gap:1px;margin-block:0}#workspace-drawer .drawer-layout>nav>.drawer-tool-row{padding:4px 10px;min-height:33px;height:33px;column-gap:10px}#workspace-drawer .drawer-layout>header{padding-bottom:6px}#workspace-drawer .drawer-layout>.workspace-switch+footer{margin-top:6px;padding-top:6px}#mode-sidebar-toggle{margin-right:5px;display:grid;place-items:center;width:40px;height:38px;padding:0;background:none;border:0;color:#32513f}#study-desk #drawer-open{display:none!important}#study-desk:not(.sidebar-docked)::before,#study-desk.sidebar-docked::before{display:none}@media(min-width:800px){body:not(.study-split) #study-desk{--rail:0px}body:not(.in-study-desk).room-menu-closed .shell{grid-template-columns:minmax(0,1fr)}body:not(.in-study-desk).room-menu-closed.chat-open .shell{grid-template-columns:minmax(0,1fr) var(--ai-chat-width,420px)}}body:not(.in-study-desk).room-menu-closed #room-navigation{display:none}#room-navigation>.side-bottom{flex:none}#room-navigation #courses{min-height:0;overflow:auto}@media(max-width:799px){body:not(.in-study-desk) .shell{display:block}body:not(.in-study-desk):not(.room-menu-closed) #room-navigation{position:fixed;z-index:24;top:44px;left:0;bottom:0;width:min(310px,84vw);height:calc(100dvh - 44px);display:flex;flex-flow:column nowrap;align-items:stretch;padding:16px 14px max(12px,env(safe-area-inset-bottom));overflow:auto;box-shadow:4px 0 18px #22403225}#room-navigation #courses{display:block}#room-navigation .side-bottom{margin-top:auto}}
+@media(max-width:799px){body:not(.study-split) #room-navigation #courses{display:flex;flex-direction:column;align-items:stretch;min-height:0;overflow-x:hidden;overflow-y:auto}body:not(.study-split) #room-navigation #courses>button{width:100%;flex:none;text-align:left;white-space:normal;overflow-wrap:anywhere}}
+
+/* The top bar belongs to the host. The desktop launches classroom tools. */
+.app-topbar .workspace-switch { position:static; display:flex; width:auto; margin:0 auto 0 0; transform:none; gap:4px; }
+.app-topbar .workspace-switch a { padding:6px 13px; border-radius:8px; font-weight:600; }
+.app-topbar .workspace-switch a:hover { background:#e6ede5; }
+.space-app-name { font-size:13px; font-weight:650; color:#3b5546; margin-inline:10px; }
+body.in-space .shell, body.in-space #open-ai-chat, #mode-sidebar-toggle[hidden] { display:none !important; }
+#space-desktop:not([hidden]) {
+  position:fixed; inset:44px 0 0; overflow:auto; max-width:none; padding:16px;
+  color:#294e3d; background:#eef3ed;
+}
+.space-app {
+  position:absolute; left:16px; top:16px; width:84px; box-sizing:border-box;
+  touch-action:none; user-select:none; -webkit-touch-callout:none;
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 3px;
+  border-radius:9px; color:inherit; text-decoration:none; text-align:center;
+  font-size:13px; line-height:1.35; font-weight:550;
+}
+#space-desktop .space-app > :first-child {
+  width:54px;
+  height:54px;
+  flex:none;
+  box-sizing:border-box;
+  border-radius:12px;
+}
+.space-app img { display:block; }
+.space-app:hover,.space-app:focus-visible { background:#dce7db; }
+.space-app:focus-visible { outline:2px solid #52745c; outline-offset:3px; }
+.space-app.is-moving { cursor:grabbing; background:#dce7db; }
+
+
+body:not(.in-space) #personal-manage {display:none}
+#personal-manage {margin-left:auto}
+#personal-library {width:min(540px,92vw); max-height:84dvh}
+#personal-library header,#personal-viewer header,#personal-library nav,.personal-item {display:flex;align-items:center;gap:8px}
+#personal-library header h2,#personal-viewer header strong,.personal-item span {margin-right:auto}
+#personal-library nav {flex-wrap:wrap;margin:12px 0}
+#personal-library form {display:grid;gap:10px;margin:12px 0}
+#personal-library nav [aria-pressed=true] {background:#dce7db}
+#personal-library small {display:block;margin-top:8px}
+.personal-item {padding:8px 0;border-bottom:1px solid #d9e3da}
+.personal-item span {overflow-wrap:anywhere}
+#personal-viewer {width:min(1100px,96vw);height:86dvh;padding:12px}
+#personal-viewer[open] {display:flex;flex-direction:column}
+#personal-viewer iframe {width:100%;flex:1;border:0;background:white;margin-top:8px}
+.space-app .personal-symbol {display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:#406858;color:#fff;font-size:22px}
+.space-app .personal-title {white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+#study-desk .desk-compose > [hidden] { display:none; }
+
+#study-desk .desk-start-mode {
+  align-self:flex-end;
+  width:auto;
+  margin:0 0 6px;
+  padding:4px 8px;
+  border:1px solid var(--theme-line,#cddbd1);
+  border-radius:8px;
+  background:var(--theme-surface,#fff);
+  color:var(--theme-text,#304939);
+  font-size:13px;
+}
+#study-desk.has-turn .desk-start-mode { display:none; }
+
+#study-desk .desk-launch-picker {display:contents}
+#study-desk .desk-launch-picker > span {display:none}
+#study-desk .desk-compose.remote-command {position:relative}
+#study-desk .terminal-command-editor {position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;visibility:hidden}
+#study-desk .terminal-command-editor.ready {visibility:visible}
+#study-desk .remote-command:has(.terminal-command-editor.ready) > :not(iframe) {visibility:hidden}
+@media (max-width:899px) {
+  #study-desk:not(.has-turn) > .desk-wrap:not([hidden]) .desk-launch-picker {
+    display:flex;flex-direction:column;position:relative;gap:3px;
+    margin-block:auto;padding:10px 14px;background:var(--theme-panel);
+    border:1px solid var(--theme-line);border-radius:12px;color:var(--theme-text);
+  }
+  #study-desk .desk-launch-picker > span {display:block;font-size:12px;color:var(--theme-muted)}
+  #study-desk .desk-launch-picker select.desk-start-mode {
+    width:100%;align-self:stretch;margin:0;padding:0;border:0;background:transparent;font-size:16px;
+  }
+  #study-desk.has-turn .desk-launch-picker,.workspace-pane-board .desk-launch-picker {display:none!important}
+  #study-desk:not(.has-turn) > .desk-wrap .desk-thread {margin-block:0}
+  #study-desk:not(.has-turn) > .desk-wrap .desk-compose {
+    flex:none;margin-block:0;min-height:100px;justify-content:space-between;
+  }
+  #study-desk:not(.has-turn) > .desk-wrap .desk-status:empty {display:none}
+}
+#study-desk .desk-compose.command-mode footer > :not([type=submit]):not(.primary) { visibility:hidden; }
+
+/* Keep the course list toggle at the leading edge of the classroom header. */
+.app-topbar:has(> #mode-sidebar-toggle) { justify-content:flex-start; }
+.app-topbar > .space-app-name:not([hidden]) { margin-inline-start:auto; }

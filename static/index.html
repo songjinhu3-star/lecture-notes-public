@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko" data-classroom-app>
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#294e3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css?v=20261105.1">
+<link rel="stylesheet" href="/desk-settings.css">
+<link rel="stylesheet" href="/ws-view.css">
+<link rel="stylesheet" href="/study-split.css">
+<link rel="stylesheet" href="/study-workspace.css">
+<link rel="stylesheet" href="/workspace-drawer.css">
+<link rel="stylesheet" href="/desk-extras.css">
+<link rel="stylesheet" href="/spaces-library.css">
+<link rel="stylesheet" href="/desk-knowledge.css">
+<link rel="stylesheet" href="/harness-manager.css">
+<link rel="stylesheet" href="/chat-cards.css">
+<link rel="stylesheet" href="/answer-format.css">
+<link rel="stylesheet" href="/sidebar-dock.css">
+<link rel="stylesheet" href="/control-icons.css">
+<link rel="stylesheet" href="/work-panel.css">
+<link rel="stylesheet" href="/work-browser.css">
+<link rel="stylesheet" href="/plugin-page.css">
+<link rel="stylesheet" href="/desk-basics.css">
+<link rel="stylesheet" href="/file-controls.css">
+<link rel="stylesheet" href="/work-display.css">
+<link rel="stylesheet" href="/mode-nav.css">
+<link rel="stylesheet" href="/side-width.css">
+<link rel="stylesheet" href="/answer-code.css">
+<link rel="stylesheet" href="/ws-match.css">
+<link rel="stylesheet" href="/theme.css">
+
+<link rel="stylesheet" href="/sidebar-actions.css">
+<link rel="stylesheet" href="/bot-sidebar.css">
+<link rel="stylesheet" href="/interaction.css">
+  <title>강의여백</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/classroom-icon.png" type="image/png"><link rel="apple-touch-icon" href="/classroom-icon.png">
+<script defer src="/ws-icons.js"></script></head>
+<body><script src="/classroom-home.js?v=split-20261205"></script>
+<script defer src="/sent-images.js"></script>
+
+
+<header class="app-topbar"><nav class="workspace-switch" aria-label="작업 공간"><a href="#agent">에이전트</a><a href="#space">스페이스</a></nav><span class="space-app-name" hidden>강의여백</span><button id="open-ai-chat" class="codex-toggle" type="button" aria-label="Codex 대화 열기" title="Codex 대화 열기 / 닫기" aria-controls="ai-chat-panel" aria-expanded="false" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="m7 8 4 4-4 4m6 0h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<div class="shell" hidden>
+  <aside class="sidebar">
+    <a href="#space" class="brand">강의여백<span>원본 위에 남기는 공부</span></a>
+    <div class="side-head"><h2>과목</h2><button id="add-course" aria-label="과목 추가">＋</button></div>
+    <nav id="courses" aria-label="과목 목록"></nav>
+    <div class="side-bottom"><button id="install-app" hidden>휴대폰 · 태블릿에 앱 설치</button><button id="open-chatgpt">ChatGPT 구독 연결</button></div>
+  </aside>
+  <main>
+    <div id="course-loading" role="status" aria-label="과목 불러오는 중" hidden></div>
+    <div id="welcome" class="welcome" hidden><p class="eyebrow">강의자료에서 시작하세요</p><h1>설명은 여백에,<br>근거는 바로 곁에.</h1><p>과목을 만들고 강의자료와 스크립트를 올려 주세요.<br>필기는 원본의 정확한 위치에 연결됩니다.</p><button class="primary" id="first-course">과목 만들기</button></div>
+    <div id="workspace" hidden>
+      <header class="main-header"><div><h1 id="course-name"></h1></div><div class="course-header-actions"><button id="delete-course" class="quiet">과목 삭제</button></div></header>
+      <section class="uploads" aria-label="자료 업로드">
+        <details class="upload-card upload-fold" id="material-panel"><summary>강의자료 <span id="material-count" class="upload-count"></span><span class="upload-fold-hint" aria-hidden="true"></span></summary><div class="upload-fold-body"><div class="upload-fold-actions"><p>PPT · PPTX · PDF</p><label class="button">파일 추가<input id="material-input" type="file" accept=".ppt,.pptx,.pdf" multiple hidden></label></div><ul id="materials"></ul></div></details>
+        <details class="upload-card upload-fold" id="script-panel"><summary>강의 스크립트 <span id="script-count" class="upload-count"></span><span class="upload-fold-hint" aria-hidden="true"></span></summary><div class="upload-fold-body"><div class="upload-fold-actions"><p>TXT · PDF · DOCX</p><label class="button">파일 추가<input id="script-input" type="file" accept=".txt,.pdf,.docx" multiple hidden></label></div><ul id="scripts"></ul></div></details>
+        <details class="exam-panel"><summary>기출문제 · 출제 경향 <span id="exam-count"></span></summary><div class="exam-panel-body"><div class="exam-upload-row"><p class="subtle">과년도 시험문제를 올리면 빈칸형·서답형·서술형 등으로 자동 분석합니다.<br>PDF · 사진(PNG/JPG) · TXT · DOCX</p><label class="button">기출 추가<input id="exam-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.docx" multiple hidden></label></div><ul id="exam-files"></ul><div id="exam-types"></div></div></details>
+      </section>
+      <div id="work-tabs" class="work-tabs" aria-label="작업 종류"><button type="button" data-work-kind="notes" class="active" aria-pressed="true">필기</button><button type="button" data-work-kind="summary" aria-pressed="false">요약</button><button type="button" data-work-kind="examples" aria-pressed="false">예제</button></div>
+      <section class="compose">
+        <div class="scope-row"><div class="file-scope-field"><details aria-label="자료 선택" id="file-scope" class="file-select"><summary id="file-selection-label">전체 자료</summary><div id="file-options"></div></details></div><label><select aria-label="주차 · 챕터" id="chapter-scope"><option value="">전체 범위</option></select></label><details class="page-select"><summary id="selection-count">페이지 선택</summary><div id="page-options"></div></details></div>
+        <label class="instruction-label" for="instruction">이번 작업에 반영할 질문이나 요청</label><textarea id="instruction" rows="2" placeholder="예: 생소한 영단어의 뜻도 함께 정리해줘." maxlength="4000"></textarea>
+        <div class="actions"><button class="primary" id="run-notes">필기하기</button><button id="run-summary">요점정리 만들기</button><label>노트 분량 <select id="summary-length"><option value="">자동</option><option value="3">약 3쪽</option><option value="5">약 5쪽</option><option value="10">약 10쪽</option></select></label><button id="run-examples">예제 만들기</button><span class="subtle">요청을 적으면 기출 관련 정리·개념 비교표 등 원하는 학습자료를 만듭니다. 요청이 없으면 기본 요점정리를 만듭니다.</span></div>
+      </section>
+      <section id="saved-section" class="saved"><h2>저장된 필기와 작업</h2><div id="saved-jobs"></div></section>
+      <section id="viewer" class="viewer" hidden>
+        <div class="viewer-toolbar"><div class="paging"><button id="prev-page" aria-label="이전 페이지">←</button><label><input id="page-number" type="number" min="1" value="1" aria-label="페이지 번호"><span id="page-total"></span></label><button id="next-page" aria-label="다음 페이지">→</button></div><span id="viewer-title"></span><a id="pdf-link" class="button" download>PDF 다운로드</a></div>
+        <div id="job-progress" role="status"></div>
+        <details id="job-request" class="job-request"><summary>적용한 요청</summary><div class="job-request-body"></div></details><button id="revise-notes" hidden>요청으로 이 필기 수정</button>
+        <div id="summary-results" class="summary-results" hidden></div>
+        <div id="question-results" class="question-results" hidden></div>
+        <div class="paper-layout"><p id="deleted-page" class="deleted-page" hidden>삭제되었거나 삭제 중인 원본입니다. 이 페이지는 새 PDF에 포함되지 않습니다.</p><div class="paper"><img id="page-image" alt="원본 강의자료"><svg id="annotations" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="원본 위 강조 표시"></svg></div><div id="margin-notes" class="margin-notes"></div></div>
+        <details class="audit"><summary>이 페이지의 근거 · 분석 기록 · 수동 분류</summary><div class="manual-row"><label>주차 · 챕터<input id="manual-chapter" placeholder="자동 분류 사용"></label><label>시각 분석<select id="visual-mode"><option value="auto">자동 선별</option><option value="include">포함</option><option value="exclude">제외 (텍스트는 사용)</option></select></label><button id="save-page">분류 저장</button></div><p class="subtle">변경한 분류는 보존되며 다음 분석에 반영됩니다.</p><button id="load-audit">분석 기록 열기</button><div id="audit-content"></div></details>
+      </section>
+    </div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+  </main>
+<aside id="ai-chat-panel" aria-labelledby="ai-chat-title" hidden>
+ <div id="ai-chat-resize" role="separator" tabindex="0" aria-orientation="vertical" aria-label="AI 패널 너비" aria-valuemin="340" aria-valuemax="640" aria-valuenow="420"></div>
+ <h2 id="ai-chat-title" hidden>AI 대화</h2><button id="ai-chat-close" type="button" aria-label="대화창 닫기">×</button>
+ <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-label="AI 대화" aria-live="polite"></div>
+ <form id="ai-chat-form"><label class="check ai-screen-label" hidden><input type="checkbox" id="ai-chat-screen" checked> 현재 페이지 함께 보기</label>
+ <div id="ai-chat-attachments" hidden><div class="ai-attachment-tools"><button id="ai-chat-attach" type="button" title="사진 · PDF · 문서 첨부 (파일당 20MB, PDF 12쪽)">＋ 파일·사진</button><span id="ai-chat-upload-state" role="status"></span></div><input id="ai-chat-files" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.pdf,.txt,.md,.csv,.py,.json,.docx,.pptx" multiple hidden><div id="ai-chat-pending-files" class="ai-attachment-list"></div></div>
+ <label for="ai-chat-input">질문</label><textarea id="ai-chat-input" rows="2" maxlength="8000" placeholder="질문을 입력하세요…"></textarea>
+ <details class="compact-model"><summary>대화 설정</summary><div class="ai-chat-options"><label>모델<select id="ai-chat-model" aria-label="AI 대화 모델" disabled><option>불러오는 중…</option></select></label><label>생각의 깊이<select id="ai-chat-effort" aria-label="AI 생각의 깊이" disabled></select></label><button id="ai-chat-model-retry" type="button" title="모델 목록 다시 불러오기" aria-label="모델 목록 다시 불러오기">↻</button></div><p id="ai-chat-model-state" class="subtle" role="status"></p><span id="ai-chat-state" class="subtle" role="status">ChatGPT 구독</span></details><div class="ai-chat-send"><button id="ai-chat-send" class="primary" type="submit" aria-label="메시지 보내기" title="보내기">↑</button></div><p id="ai-chat-error" role="alert" class="error"></p></form>
+</aside>
+</div>
+<dialog id="ai-file-dialog"><div class="dialog-head"><h2 id="ai-file-title">자료</h2><button id="ai-file-close" aria-label="자료 닫기">×</button></div><a id="ai-file-original" target="_blank" rel="noopener">새 창에서 원본 열기 ↗</a><iframe id="ai-file-frame" title="강의자료 미리보기"></iframe></dialog>
+<dialog id="questions-dialog" aria-labelledby="questions-heading"><form id="questions-form"><div class="dialog-head"><h2 id="questions-heading">문제 만들기</h2><button type="button" data-close="questions-dialog" aria-label="닫기">×</button></div>
+<div class="question-settings"><label>학습 목적<select id="question-mode"><option value="recall">암기·반복용</option><option value="reasoning">사고·응용용</option></select></label><label>기본 문제 수(개)<input id="question-count" type="number" min="1" max="100" value="10" required></label></div>
+<p id="question-mode-help" class="subtle">용어·정의·공식을 반복해서 익힙니다. 답변 형식은 아래에서 고르세요.</p>
+<fieldset class="question-format-field"><legend>문항 형식 <small>여러 개 선택 가능</small></legend><p id="exam-format-help" class="subtle"></p><div id="question-formats" class="format-options"></div><label>다른 형식 직접 입력<input id="question-custom-format" maxlength="100" placeholder="예: 표를 보고 해석하는 자료해석형"></label><label class="check"><input id="question-use-exam" type="checkbox" checked> 기출에서 확인한 출제 방식 참고</label><p class="subtle">별도 요청이 없으면 선택한 형식에 문제 수를 고르게 나눕니다. 유형 변경이나 비율을 요청하면 그 요청을 우선합니다.</p></fieldset>
+<p class="request-help">입력한 요청을 우선 반영합니다. 예: “문제 수는 자료 분량에 맞게 알아서 정하고, 빈칸·서술형을 적절히 섞어줘.” 수·유형을 언급하지 않으면 위 기본 설정을 유지합니다. 요청이 있으면 생성 전에 출제 계획을 한 번 분석합니다. 문제 수는 최대 100개입니다.</p><h3>출제할 페이지 범위</h3><p class="subtle">파일을 체크하고 시작·끝 쪽을 지정하세요. 번호는 원본 PDF의 페이지 순서입니다.</p><div id="question-ranges"></div><p id="question-scope-summary" role="status"></p>
+<div class="question-request-preview"><strong>이번 문제에 적용할 요청</strong><p id="question-instruction-preview"></p></div>
+<div class="dialog-foot"><button type="button" data-close="questions-dialog">돌아가기</button><button type="submit" class="primary" id="confirm-questions">문제 만들기</button></div></form></dialog>
+<dialog id="revision-dialog"><form id="revision-form"><div class="dialog-head"><h2>저장된 필기 수정</h2><button type="button" data-close="revision-dialog">×</button></div>
+<p id="revision-target" class="subtle"></p><p>기존 분석과 필기를 재사용합니다. 선택한 부분만 수정하고, 나머지는 그대로 복사해 수정본을 따로 저장합니다. 수정·근거 검증에도 Pi 구독을 사용합니다.</p>
+<label>수정 범위<select id="revision-scope"><option value="current">지금 보고 있는 페이지</option><option value="selected">상단에서 선택한 페이지</option><option value="all">이 필기 작업 전체</option></select></label><p id="revision-count" class="subtle"></p>
+<label>이 과목의 필기 수정 요청<textarea id="revision-instruction" rows="4" maxlength="4000" required placeholder="예: 기존 설명은 유지하고 어려운 용어를 쉽게 풀어 써줘."></textarea></label>
+<div class="dialog-foot"><button type="button" data-close="revision-dialog">돌아가기</button><button type="submit" class="primary" id="confirm-revision">수정본 만들기</button></div></form></dialog>
+<dialog id="install-dialog"><div class="dialog-head"><h2>강의여백 앱 설치</h2><button type="button" id="close-install" aria-label="닫기">×</button></div><p>홈 화면에서 강의여백을 바로 열 수 있습니다. 같은 서버 주소로 접속하면 폰과 태블릿에서 자료와 기록을 함께 사용합니다.</p><ul><li><strong>Android 폰·태블릿:</strong> Chrome에서 주소 열기 → 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가.</li><li><strong>iPhone·iPad:</strong> Safari에서 주소 열기 → 공유 → 홈 화면에 추가.</li><li><strong>PC:</strong> Chrome·Edge의 주소창 설치 버튼 또는 메뉴의 앱 설치.</li></ul><p class="subtle">PC가 꺼져 있어도 사용하려면 공개 HTTPS 서버에 배포해야 합니다. 지금 127.0.0.1 주소는 이 PC 안에서만 사용할 수 있습니다. 자료 열기와 AI 작업에는 인터넷 연결이 필요합니다.</p></dialog>
+<dialog id="chatgpt-dialog" aria-labelledby="chatgpt-heading">
+  <header class="provider-header">
+    <h2 id="chatgpt-heading">프로바이더 관리</h2>
+    <button type="button" id="chatgpt-close" aria-label="닫기">×</button>
+  </header>
+  <div class="provider-body">
+    <label class="classroom-theme-control">화면 테마<select id="classroom-theme"><option value="green">그린</option><option value="light">라이트</option><option value="dark">다크</option></select></label>
+    <section class="provider-card" aria-labelledby="provider-name">
+      <div class="provider-summary">
+        <span class="provider-symbol" aria-hidden="true">Pi</span>
+        <div><h3 id="provider-name">ChatGPT</h3><small>Pi · 구독 계정</small></div>
+        <span class="provider-state" id="provider-state" data-state="waiting">확인 중</span>
+      </div>
+      <div class="provider-controls">
+        <button type="button" id="chatgpt-refresh">연결 확인</button>
+        <button type="button" id="open-usage">사용 기록</button>
+        <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">구독 사용량 ↗</a>
+      </div>
+      <details class="provider-diagnostic">
+        <summary>연결 진단</summary>
+        <dl>
+          <div><dt>Pi 로그인</dt><dd id="provider-auth">확인 중</dd></div>
+          <div><dt>사용 가능한 모델</dt><dd id="provider-model-count">확인 중</dd></div>
+          <div><dt>강의실 설정</dt><dd id="provider-active">확인 중</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section hidden class="provider-extensions" aria-labelledby="provider-extra-heading">
+      <header>
+        <h3 id="provider-extra-heading">에이전트 프로바이더</h3>
+        <button type="button" id="provider-add" aria-controls="provider-list" aria-expanded="false">＋ 추가</button>
+      </header>
+      <div id="provider-list" aria-live="polite"></div>
+    </section>
+    <section class="provider-models" aria-labelledby="provider-model-heading">
+      <header><h3 id="provider-model-heading">강의실 모델</h3></header>
+      <form id="provider-model-form">
+        <fieldset id="provider-model-fields" disabled>
+          <label>필기<select id="chatgpt-notes" required></select></label>
+          <label>요약<select id="chatgpt-summary" required></select></label>
+          <label>예제<select id="chatgpt-examples" required></select></label>
+          <label>그 외 작업<select id="chatgpt-model" aria-label="기본 구독 모델" required></select></label>
+        </fieldset>
+      </form>
+    </section>
+    <div class="provider-chat-settings" hidden><button type="button" id="provider-chat-model">에이전트 기본 모델 설정 <span aria-hidden="true">›</span></button></div>
+  </div>
+  <footer class="provider-footer">
+    <p id="chatgpt-message" role="status"></p>
+    <button id="chatgpt-use" type="submit" form="provider-model-form" class="primary" disabled>변경 저장</button>
+  </footer>
+</dialog>
+
+<dialog id="usage-dialog"><div class="dialog-head"><h2>구독 요청 기록</h2><button data-close="usage-dialog" aria-label="닫기">×</button></div><div id="usage-content"></div></dialog>
+<dialog id="course-dialog"><form id="course-form"><div class="dialog-head"><h2>과목 만들기</h2><button type="button" data-close="course-dialog">×</button></div><label>과목명<input id="new-course-name" required maxlength="120" placeholder="예: 자료구조" autofocus></label><div class="dialog-foot"><button class="primary" type="submit">만들기</button></div></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-heading"><div class="dialog-head"><h2 id="delete-heading">파일 삭제 확인</h2><button data-close="delete-dialog" aria-label="닫기">×</button></div><p id="delete-filename" class="delete-filename"></p><div id="delete-impact"></div><div class="dialog-foot"><button data-close="delete-dialog">돌아가기</button><button id="confirm-delete" class="danger">이 파일 삭제</button></div></dialog>
+<dialog id="rename-job-dialog" aria-labelledby="rename-job-heading"><form id="rename-job-form"><div class="dialog-head"><h2 id="rename-job-heading">이름 변경</h2><button type="button" data-close="rename-job-dialog" aria-label="닫기">×</button></div><label>이름<input id="rename-job-title" maxlength="120" autocomplete="off" placeholder="비워 두면 기본 이름을 사용합니다."></label><div class="dialog-foot"><button type="button" data-close="rename-job-dialog">취소</button><button type="submit" class="primary" id="save-job-title">저장</button></div></form></dialog>
+<dialog id="delete-job-dialog" aria-labelledby="delete-job-heading"><div class="dialog-head"><h2 id="delete-job-heading">저장된 결과 삭제</h2><button data-close="delete-job-dialog" aria-label="닫기">×</button></div><p id="delete-job-title" class="delete-filename"></p><p id="delete-job-files"></p><p>이 작업의 필기 또는 요약·예제 결과와 앱에 저장된 PDF를 삭제합니다. 삭제한 결과는 되돌릴 수 없습니다.</p><p>원본 강의자료·스크립트, 다른 작업, 요청 기록은 보존합니다. 별도로 내려받은 PDF는 삭제되지 않습니다.</p><div class="dialog-foot"><button data-close="delete-job-dialog">돌아가기</button><button id="confirm-delete-job" class="danger">이 결과 삭제</button></div></dialog>
+
+<script src="/note-ui.js?v=20261105.1" defer></script><script src="/quiz-ui.js?v=20261105.1" defer></script><script src="/app.js?v=split-20261205" defer></script>
+<script src="/app-chatgpt.js?v=split-20261205" defer></script>
+<script src="/app-ai-chat.js?v=20261105.1" defer></script>
+<script defer src="/app-install.js"></script>
+<script src="/pull-refresh.js" defer></script>
+<script defer src="/figure-ui.js"></script><script defer src="/markdown-it.min.js"></script><script defer src="/katex.min.js"></script><script defer src="/answer-format.js"></script><script defer src="/graph-focus.js"></script><script defer src="/control-icons.js"></script><script defer src="/mode-nav.js?v=split-20261205"></script><script defer src="/side-width.js?v=split-20261205"></script></body></html>

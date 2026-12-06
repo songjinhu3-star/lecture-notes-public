@@ -1,0 +1,192 @@
+/* Keep the navigation inside the device's safe area. */
+.app-topbar {
+  padding-inline: max(2px,env(safe-area-inset-left)) max(2px,env(safe-area-inset-right));
+}
+:is(#mode-sidebar-toggle,#wp-open,#work-panel [data-hide]):active {
+  filter: none;
+  opacity: 1;
+}
+.app-topbar .workspace-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 10px;
+  line-height: 1.2;
+}
+
+/* Adjust the controls independently of the centered roster and conversation. */
+#workspace-drawer:not(.bs-compact) > .drawer-layout {
+  --edge-offset: -4px;
+}
+#workspace-drawer > .drawer-layout:not(.bs-mode) #drawer-name {
+  margin-inline-start: 5px;
+}
+#workspace-drawer > .drawer-layout:not(.bs-mode) > footer > [data-new] {
+  margin-inline-start: 3px;
+}
+#workspace-drawer > .drawer-layout:not(.bs-mode) > footer > [data-settings] {
+  margin-inline-end: calc(var(--footer-offset,0px) + 3px);
+  position: relative;
+  z-index: 4;
+}
+#workspace-drawer:not(.bs-compact) > .drawer-layout.bs-mode {
+  padding-bottom: max(11px,env(safe-area-inset-bottom));
+}
+#workspace-drawer:not(.bs-compact) > .drawer-layout.bs-mode > footer {
+  top: 0;
+}
+#workspace-drawer.bs-compact > .drawer-layout.bs-mode {
+  padding-bottom: max(calc((var(--panel,88px) - 34px) / 2),env(safe-area-inset-bottom));
+}
+#workspace-drawer:not(.bs-compact) > .drawer-layout > header {
+  margin-inline-start: max(var(--edge-offset),calc(env(safe-area-inset-left) - 10px));
+  padding-inline: 0 4px;
+  position: relative;
+  top: var(--edge-offset);
+}
+#workspace-drawer:not(.bs-compact) > .drawer-layout > footer {
+  position: relative;
+  --footer-offset: max(var(--edge-offset),calc(env(safe-area-inset-left) - 10px));
+  margin-inline-start: var(--footer-offset);
+}
+#workspace-drawer > .drawer-layout:not(.bs-mode) > footer {
+  border-top-width: 0;
+  padding-top: 6px;
+}
+#workspace-drawer > .drawer-layout:not(.bs-mode) > footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  inset-inline-start: calc(0px - var(--footer-offset,0px));
+  height: 1px;
+  background: var(--theme-line,#d0ddd3);
+  pointer-events: none;
+}
+@media (max-width:799px) {
+  #workspace-drawer:not(.bs-compact) > .drawer-layout { --edge-offset: -10px; }
+  #workspace-drawer:not(.bs-compact) > .drawer-layout > header {
+    padding-inline-end: 0;
+  }
+  #workspace-drawer:not(.bs-compact) > .drawer-layout > footer {
+    top: clamp(0px,calc(16px - env(safe-area-inset-bottom)),8px);
+  }
+}
+
+/* Keep the native attachment input in the tab order inside its visible label. */
+.desk-clip { position: relative; }
+#course-loading:not([hidden]) {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 32px auto;
+  border: 2px solid var(--theme-line,#d8e2da);
+  border-top-color: var(--theme-accent,#426d55);
+  border-radius: 50%;
+}
+.desk-clip input[type=file] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+:is(.app-topbar,.shell,.desk-compose,.bs-screen,.bs-dialog,.workspace-pty,#space-desktop)
+  :is(a,button,summary,select):focus-visible,
+.desk-clip:has(input:focus-visible) {
+  outline: 2px solid var(--theme-link,#38634e);
+  outline-offset: -2px;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(.app-topbar,.file-actions,.desk-tools,.bs-head,.bs-compose,.bs-dialog-head,.bs-tabs)
+    :is(button:not(:disabled),a,summary):active,
+  .space-app:active:not(.is-moving) { filter: brightness(.9); }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :is(.app-topbar,.file-actions,.desk-tools,.bs-head,.bs-compose,.bs-dialog-head,.bs-tabs)
+    :is(button,a,summary) {
+    transition: background-color 100ms ease-out, border-color 100ms ease-out, filter 80ms ease-out;
+  }
+  @keyframes content-appear { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes course-loading-turn { to { transform: rotate(1turn); } }
+  #course-loading:not([hidden]) { animation: course-loading-turn .8s linear infinite; }
+  .shell > main, #space-desktop:not([hidden]) .space-app,
+  .bs-profile-dialog[open], .bs-profile-dialog .bs-tabs ~ .bs-dialog-body:not([hidden]) {
+    animation: content-appear 120ms ease-out;
+  }
+}
+
+@media (max-width:799px), (pointer:coarse) {
+  .app-topbar { padding-block: 0; }
+  .app-topbar .workspace-switch { align-items: center; }
+  .app-topbar .workspace-switch a, .app-topbar #mode-sidebar-toggle,
+  .app-topbar #open-ai-chat, body.in-study-desk:not(.study-split) .app-topbar #wp-open {
+    box-sizing: border-box;
+    min-width: 34px;
+    height: 34px;
+  }
+  .app-topbar #mode-sidebar-toggle, .app-topbar #open-ai-chat,
+  body.in-study-desk:not(.study-split) .app-topbar #wp-open { width: 34px; }
+  #add-course, #room-navigation #install-app,
+  .file-actions :is(a,button), .upload-fold-actions .button {
+    box-sizing: border-box;
+    min-height: 34px;
+  }
+  #add-course { min-width: 34px; }
+  .file-actions .file-open, .file-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  #study-desk .desk-compose .desk-clip {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  .desk-tools .desk-mini-picker summary, .desk-tools select[aria-label="사고 수준"] {
+    height: 34px;
+    line-height: 34px;
+  }
+  .desk-tools .desk-mini-picker button, .bs-tabs button,
+  .bs-dialog .bs-dialog-head .bs-icon { min-height: 34px; }
+  .bs-dialog .bs-dialog-head .bs-icon { width: 34px; height: 34px; }
+  #workspace-drawer .tree-bar { --tree-action-height: 34px; }
+  #workspace-drawer .drawer-layout > nav > .drawer-tool-row,
+  #workspace-drawer .tree-group[aria-label] .tree-bar,
+  #workspace-drawer .tree-group[aria-label] .sidebar-threads .thread-section-head,
+  #workspace-drawer .drawer-layout .tree-group[aria-label] :is(.tree-bar,.thread-section-head) button {
+    min-height: 34px;
+  }
+  #workspace-drawer .tree-tools button, #workspace-drawer .ws-folder-add {
+    min-width: 32px;
+  }
+  .workspace-pty .pty-tabs > button:last-child,
+  .workspace-pty .pty-tab-group > button[aria-pressed] {
+    min-height: 32px;
+  }
+  .workspace-pty .pty-tabs > button:last-child { width: 32px; }
+}
+
+@media (max-width:599px) {
+  #saved-jobs .saved-job {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+  }
+  #saved-jobs .saved-job button { min-height: 34px; }
+  #saved-jobs .saved-job [data-job] {
+    min-width: 0;
+    text-align: start;
+    white-space: normal;
+  }
+}

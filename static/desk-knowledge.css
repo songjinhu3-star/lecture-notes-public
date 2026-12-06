@@ -1,0 +1,5 @@
+.desk-knowledge{width:min(680px,94vw);max-height:85dvh;overflow:auto;border:0;border-radius:18px;padding:20px;background:#f8faf7}.desk-knowledge header,.desk-knowledge form{display:flex;align-items:center;gap:8px;margin-bottom:12px}.desk-knowledge header{justify-content:space-between}.desk-knowledge input{flex:1;min-width:0}.desk-knowledge article,.desk-assistant details article{padding:12px;border:1px solid #cfdbd2;border-radius:12px;margin:8px 0;background:white}.desk-knowledge article p,.desk-assistant details article p{max-height:160px;overflow:auto;white-space:pre-wrap}.desk-knowledge [data-topics] button{margin:3px}.desk-assistant>button{padding:1px 4px;color:#24593c}.desk-assistant details{margin-top:8px;font-size:.85em}
+.desk-knowledge > select { width:100%; margin-block:0 12px; }
+.desk-knowledge > details { margin-bottom:12px; }
+.desk-knowledge > details label { display:grid; gap:6px; margin-block:8px; }
+.desk-knowledge > details textarea { min-height:4em; resize:vertical; }

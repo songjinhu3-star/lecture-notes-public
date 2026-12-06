@@ -1,0 +1,39 @@
+/* Both sibling sections use the app palette and one compact sidebar grid. */
+#workspace-drawer:focus{outline:none}
+#workspace-drawer .tree-group .tree-bar>.ws-folder-add{margin-left:0!important}
+#workspace-drawer .tree-group .tree-bar:has(>.ws-folder-add)>.tree-tools{margin-left:auto;flex:0 0 auto}
+#workspace-drawer button.drawer-tool-row[data-initial-focus]:focus{outline:none!important;box-shadow:none!important}
+#workspace-drawer .tree-group[aria-label] .tree-bar>button:first-child{flex:0 1 auto;width:max-content;max-width:100%;height:28px;min-height:28px;border-radius:6px;padding-right:5px;margin-right:auto}
+@media (hover:hover){:is(#workspace-drawer,#room-navigation) :is(button:not(:disabled),a[href]):not([aria-current="true"]):not([aria-current="page"]):not([aria-disabled="true"]):not(:where(#workspace-drawer .tree-bar > button,#workspace-drawer .tree-tools > button,#workspace-drawer .thread-section-head > button)):hover,#mode-sidebar-toggle:hover{background-color:var(--theme-hover,#dfeae1)!important;color:var(--theme-text,#284b36)!important}}
+:is(#workspace-drawer,#room-navigation) :is(button:not(:disabled),a[href]):focus-visible,#mode-sidebar-toggle:focus-visible{outline:2px solid var(--theme-link,#63856e);outline-offset:-2px}
+#workspace-drawer .tree-group[aria-label]{background:transparent;color:var(--theme-text,#304539);padding:2px 0;box-sizing:border-box}
+#workspace-drawer .tree-group[aria-label] .tree-bar{margin:0 0 0 -2px;padding:0;min-height:32px}#workspace-drawer .tree-group[aria-label] .tree-bar>button:first-child{padding-left:1px!important;font:650 14px/20px system-ui!important;color:var(--theme-text,#304939)}#workspace-drawer .tree-group .tree-bar :is(.tree-tools button,.ws-folder-add){color:var(--theme-muted,#62786a)}
+#workspace-drawer .tree-group[aria-label] .sidebar-threads .thread-section-head{height:32px;min-height:32px;margin:2px 0 2px -1px;padding:0 3px 0 0;gap:4px;border:0;border-radius:8px}#workspace-drawer .tree-group[aria-label] .sidebar-threads .thread-section-head>button:first-child{display:flex;align-items:center;flex:1;height:32px;padding:0;gap:6px;background:none;color:var(--theme-text,#304539);font:500 14px/20px system-ui}#workspace-drawer .tree-group .thread-section-head svg{width:16px;height:16px;flex:none;color:var(--theme-muted,#617868);margin:0!important}#workspace-drawer .tree-group .thread-section-head>button:last-child{color:var(--theme-muted,#62786a);background:none;border:0}
+#workspace-drawer .tree-group[aria-label] .thread-section-body>div[data-thread]{padding:0;margin:2px 0;height:32px}#workspace-drawer .tree-group[aria-label] .workspace-item-button{display:flex;align-items:center;gap:8px;width:100%;height:32px;min-height:32px;padding:0 7px 0 9px!important;border:0;border-radius:8px;text-align:left;background:none;color:var(--theme-text,#304539);font:400 14px/20px system-ui}#workspace-drawer .tree-group[aria-label] .workspace-item-button:is([aria-current=true],:hover,:focus-visible){background:var(--theme-selected,#dfeae1);color:var(--theme-text,#284b36)}#workspace-drawer .tree-group[aria-label="워크스페이스"]>.sidebar-threads>.thread-section-body>div[data-thread]>button{padding-inline-start:3px!important}.ws-chat-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ws-chat-title+time{flex:none;font:400 10px/14px system-ui;color:var(--theme-muted,#65796c)}
+
+#workspace-drawer .thread-section-head .sidebar-folder-name{font:inherit!important;letter-spacing:inherit;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#workspace-drawer .tree-group :is(.tree-bar,.thread-section-head) { border-radius: 8px; }
+#workspace-drawer .tree-group[aria-label] .tree-bar { margin-left: -6px; padding-left: 4px; }
+#workspace-drawer .tree-group[aria-label] .sidebar-threads .thread-section-head { margin-left: -5px; padding-left: 4px; }
+#workspace-drawer .tree-group[aria-label] .tree-bar > button:first-child {
+  flex: 1 1 auto; width: auto; min-width: 0; min-height: 32px; margin-left: -4px;
+  padding-left: 5px !important;
+}
+#workspace-drawer .tree-group[aria-label] .sidebar-threads .thread-section-head > button:first-child {
+  margin-left: -4px; padding-left: 4px;
+}
+#workspace-drawer .tree-group :is(.tree-bar,.thread-section-head):has(> button:is([aria-current="true"],[aria-pressed="true"],:focus-visible)),
+#workspace-drawer .tree-group .tree-bar:has(> .tree-tools > button:focus-visible) { background-color: var(--theme-selected,#dceade); }
+@media (hover:hover) {
+  #workspace-drawer .tree-group :is(.tree-bar,.thread-section-head):hover { background-color: var(--theme-hover,#dfeae1); }
+}
+
+#workspace-drawer .desk-library {
+  margin-block-start:6px;
+  padding-block-start:3px;
+}
+#workspace-drawer .desk-library > .sidebar-threads {
+  margin-block-start:0;
+  padding-block-start:0;
+}

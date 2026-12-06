@@ -1,0 +1,5 @@
+# scripts/setup_public.py generates the real hostname here.
+# Do not deploy this placeholder.
+study.example.invalid {
+    reverse_proxy 127.0.0.1:8766
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Lecture Notes private web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/lecture-notes
+EnvironmentFile=/home/ubuntu/lecture-notes/.env.public
+Environment=NOTES_REQUIRE_AUTH=1
+ExecStart=/home/ubuntu/lecture-notes/.venv/bin/python /home/ubuntu/lecture-notes/run.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

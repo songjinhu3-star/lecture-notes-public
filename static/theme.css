@@ -1,0 +1,291 @@
+:root {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.roost-starting { background:var(--theme-canvas,#f6f7f3); }
+html.roost-starting body { visibility:hidden; }
+body .shell[hidden] { display:none!important; }
+
+@media (any-pointer:coarse) {
+  :where(button:enabled,a[href],summary,select:enabled,label.button,.desk-clip,[role="button"]):active {
+    opacity: .8;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme:light;
+  --theme-canvas:#fafbfc;
+  --theme-surface:#ffffff;
+  --theme-panel:#edf3fa;
+  --room-success-bg:#e2efff; --room-success-text:#285483;
+  --room-warning-bg:#fff3d8; --room-warning-text:#755018;
+  --room-error-bg:#ffedee;
+  --theme-hover:#e9edf2;
+  --theme-selected:#e2ebf8;
+  --theme-text:#242933;
+  --theme-muted:#525e6d;
+  --theme-line:#d5dbe3;
+  --theme-accent:#315780;
+  --theme-on-accent:#ffffff;
+  --theme-link:#254f7d;
+  --theme-error:#a82c2c;
+  --theme-scrim:#171d3055;
+}
+
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --theme-canvas:#191b20;
+  --theme-surface:#23262d;
+  --theme-panel:#1e2127;
+  --theme-hover:#2d323c;
+  --theme-selected:#333f54;
+  --theme-text:#e7ebf3;
+  --theme-muted:#afb8c9;
+  --theme-line:#414754;
+  --theme-accent:#adcafb;
+  --theme-on-accent:#152038;
+  --theme-link:#a9c8fa;
+  --theme-error:#ffb0af;
+  --theme-scrim:#08090baa;
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(body,#study-desk,.quiz-expanded,#space-desktop:not([hidden])) {
+  background:var(--theme-canvas);
+  color:var(--theme-text);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.app-topbar,#workspace-drawer,#room-navigation,dialog,[popover],#chatgpt-dialog,#ai-chat-panel,#work-panel) {
+  background:var(--theme-panel);
+  color:var(--theme-text);
+  border-color:var(--theme-line);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) body.wp-visible.in-study-desk:not(.study-split) #work-panel {
+  background:var(--theme-panel);
+  color:var(--theme-text);
+  border-color:var(--theme-line);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(dialog,#workspace-drawer)::backdrop {
+  background:var(--theme-scrim);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .desk-compose,.desk-compose .desk-mini-picker > div,.desk-compose .desk-mini-picker button,
+  .agent-settings :is(.as-row,label,article),.upload-card,.quiz-card,.composer,
+  #chatgpt-dialog :is(.provider-header,.provider-footer,.provider-card,.provider-models,.provider-chat-settings,.provider-extensions),
+  .login-page main
+) {
+  background:var(--theme-surface);
+  color:var(--theme-text);
+  border-color:var(--theme-line);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.desk-user:not(:has(.sent-photo-grid)),.desk-user .sent-caption,.desk-mini-picker summary,.space-app .personal-symbol,.quiz-player-head) {
+  background:var(--theme-hover);
+  color:var(--theme-text);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(button,.button,input,select,textarea) {
+  color:var(--theme-text);
+  border-color:var(--theme-line);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  button:not(.quiet,.primary),.button:not(.primary),
+  input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]),select,textarea
+) {
+  background-color:var(--theme-surface);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  #mode-sidebar-toggle,#work-panel header button,#workspace-drawer .drawer-tool-row,
+  #workspace-drawer .tree-bar button,#workspace-drawer .sidebar-threads button,
+  #workspace-drawer [data-dismiss],.desk-answer-actions button
+) {
+  background-color:transparent;
+  color:var(--theme-text);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  button:not(.primary):hover,.button:not(.primary):hover,.app-topbar .workspace-switch a:hover,
+  .space-app:is(:hover,:focus-visible,.is-moving),#workspace-drawer .tree-bar:hover,
+  #workspace-drawer .thread-section-head:hover,#workspace-drawer .sidebar-threads button:hover
+) {
+  background-color:var(--theme-hover);
+  color:var(--theme-text);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .workspace-switch a[aria-current="page"],#workspace-drawer .sidebar-threads button[aria-current="true"],
+  #workspace-drawer .tree-bar:focus-within,#workspace-drawer .thread-section-head:focus-within,
+  #work-panel [aria-pressed="true"],.course-item.active,
+  .desk-compose .desk-mini-picker button[aria-pressed="true"],#personal-library nav [aria-pressed="true"]
+) {
+  background-color:var(--theme-selected);
+  color:var(--theme-text);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .primary,#workspace-drawer button[data-new],.login-page button[type="submit"],
+  .login-page #login button,.desk-compose footer > button[aria-label="답변 중지"]
+) {
+  background:var(--theme-accent);
+  color:var(--theme-on-accent);
+  border-color:var(--theme-accent);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .desk-library,.drawer-layout > footer,.personal-item,#work-panel header,
+  #study-desk #workspace-drawer[open],.agent-settings header
+) {
+  border-color:var(--theme-line);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .desk-status,.desk-step-list,.ws-chat-title + time,#work-panel small,#work-panel .wp-launch > svg,
+  #chatgpt-dialog small,.agent-settings small,.login-page :is(p,small),.brand span
+) {
+  color:var(--theme-muted);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .desk-assistant a,.desk-assistant a:visited,.brand,.space-app-name,.agent-settings .as-save
+) {
+  color:var(--theme-link);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(#message,.file-row .error,.quiz-inline-error) {
+  color:var(--theme-error);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :is(input,textarea)::placeholder {
+  color:var(--theme-muted);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) :focus-visible {
+  outline-color:var(--theme-link);
+}
+
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel :is([data-start],[data-term],.wp-tabs-bar) {
+  background:var(--theme-panel);color:var(--theme-text);border-color:var(--theme-line);
+}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel :is([data-go],.wp-tabs > div,.wp-tabs-bar > button) {
+  background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-line);
+}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel :is([data-go]:hover,.wp-tabs > div:hover) {background:var(--theme-hover)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel .wp-tabs > div:has([aria-pressed="true"]) {background:var(--theme-selected)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel :is([data-go] small,[data-go] svg) {color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-panel [data-term] :is(pre,input) {background:transparent;color:var(--theme-text)}
+:root:is([data-theme="light"],[data-theme="dark"]) #workspace-drawer :is(.desk-library,.drawer-layout,.drawer-layout > nav,.tree-group) {background-color:var(--theme-panel);color:var(--theme-text);border-color:var(--theme-line)}
+
+/* Classroom resources and work modes */
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.exam-panel,.file-select>summary,.file-select>div,.page-select>div) {
+  background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-text)
+}
+:root:is([data-theme="light"],[data-theme="dark"]) .exam-panel>summary {color:var(--theme-text)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.upload-fold-hint,.upload-fold summary small,.upload-fold summary span,.upload-card p,.subtle,.exam-type small,.instruction-label) {color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.exam-type,.file-row) {border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-tabs {background:var(--theme-panel)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-tabs button {background:transparent;color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-tabs button:hover {background:var(--theme-hover);color:var(--theme-text)}
+:root:is([data-theme="light"],[data-theme="dark"]) #work-tabs button[aria-pressed="true"] {background:var(--theme-selected);color:var(--theme-text)}
+
+/* Plugin list, detail pages, and controls */
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-page {background:var(--theme-canvas);color:var(--theme-text);color-scheme:dark}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-bar {background:var(--theme-canvas)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-tabs {background:var(--theme-panel)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-main .pm-tabs button {background:transparent;color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-main .pm-tabs button[aria-pressed=true] {background:var(--theme-selected);color:var(--theme-text)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-card {background:var(--theme-surface);padding-inline:8px}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-card:has(.pm-info:is(:hover,:focus-visible)) {background:var(--theme-hover)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-page .pm-card :is(.pm-info,.pm-switch) {background:transparent}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-main :is(.pm-info small,code,.pm-tool small,.pm-status) {color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-main :is(.pm-icon,.pm-tool,.pm-detailbar) {border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-icon {color:var(--theme-accent)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-switch::before {background:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-switch::after {background:var(--theme-on-accent)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-switch[aria-checked=true]::before {background:var(--theme-accent)}
+:root:is([data-theme="light"],[data-theme="dark"]) .pm-main button.pm-delete {color:var(--theme-error);border-color:var(--theme-error)}
+
+/* Classroom reader, practice player and the course-specific chat share the app palette.
+   Leave the original page image, its annotation overlay and exported documents alone. */
+:root[data-theme="dark"] {
+  --room-success-bg:#20382e; --room-success-text:#b5e9c7;
+  --room-warning-bg:#393123; --room-warning-text:#f2d393;
+  --room-error-bg:#40292e;
+}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .viewer,.viewer-toolbar,.result-text,.practice-question,.notebook-sheet,.memo,
+  .ai-chat-assistant,.ai-attachment,#ai-chat-form,.quiz-expanded .quiz-jump-panel[open] .quiz-jump
+) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  #job-progress,.job-request,.request-receipt,.question-request-preview,.quiz-toolbar,
+  .quiz-expanded.quiz-options-open .quiz-toolbar,.notebook-compare,.notebook-overview,
+  .notebook-recall p,.audit pre,.usage-summary,.ai-chat-assistant pre,.ai-chat-assistant code,
+  .ai-chat-action,.ai-attachment img,.format-options label,.provider-entry code
+) {background:var(--theme-panel);color:var(--theme-text);border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) .paper-layout {background:var(--theme-canvas)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .ai-chat-user,.format-chip,.memo.ai,.quiz-choice:has(input:checked),#saved-jobs button.active,
+  .quiz-jump button.active,#ai-chat-panel.drag-over,.codex-toggle[aria-expanded="true"]
+) {background:var(--theme-selected);color:var(--theme-text);border-color:var(--theme-accent)}
+:root:is([data-theme="light"],[data-theme="dark"]) .quiz-expanded:not(.quiz-options-open) .quiz-toolbar {background:transparent}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .compose,.audit,.usage-call,.question-range,.question-format-field,.quiz-choice,.quiz-history li,
+  .notebook-figure,.notebook-overview,.notebook-compare th,.notebook-compare td,.notebook-recall,
+  .memo blockquote,#ai-file-frame,.provider-entry
+) {border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(
+  .side-head h2,.side-bottom p,.eyebrow,.file-row small,.scope-row label,.paging span,
+  .memo details,.memo blockquote,.empty-note,.welcome>p:not(.eyebrow),.question-range small,
+  .question-set-head span,.question-sources,.notebook-intro,.notebook-kicker,.notebook-sources,
+  .notebook-figure small,.question-format-field small,.quiz-player-head span,.quiz-unknown small,
+  .quiz-set-info,.ai-chat-empty,.ai-chat-assistant details,.ai-chat-assistant small,
+  .ai-chat-options label,.ai-chat-action>span,.ai-attachment-tools span,.ai-attachment small,
+  #ai-chat-form .compact-model,#chatgpt-dialog .provider-diagnostic dd
+) {color:var(--theme-muted)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.practice-question summary,.notebook-sheet h3,
+  .ai-chat-assistant>strong,.ai-chat-user>strong,#ai-chat-panel a,.codex-toggle,
+  #chatgpt-dialog .provider-controls a,.file-actions .file-open) {color:var(--theme-link)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.file-actions .file-open,#chatgpt-dialog .provider-symbol,
+  #chatgpt-dialog .provider-state) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-line)}
+:root:is([data-theme="light"],[data-theme="dark"]) .file-actions .file-open:hover {background:var(--theme-hover)}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.quiz-feedback,.quiz-star[aria-pressed="true"],.deleted-page,
+  #chatgpt-dialog .provider-state[data-state="attention"]) {
+  background:var(--room-warning-bg);color:var(--room-warning-text);border-color:var(--room-warning-text)
+}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.quiz-feedback.correct,.quiz-batch-summary,#chatgpt-dialog .provider-state[data-state="ready"]) {
+  background:var(--room-success-bg);color:var(--room-success-text);border-color:var(--room-success-text)
+}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.quiz-feedback.incorrect,.shell button.danger) {
+  background:var(--room-error-bg);color:var(--theme-error);border-color:var(--theme-error)
+}
+:root:is([data-theme="light"],[data-theme="dark"]) :is(.memo .review-needed,#job-progress .failure,#ai-chat-error,
+  #saved-jobs button[data-delete-job],#chatgpt-message.provider-error) {color:var(--theme-error)}
+:root:is([data-theme="light"],[data-theme="dark"]) .source-deleted {color:var(--room-warning-text)}
+:root:is([data-theme="light"],[data-theme="dark"]) #workspace progress {accent-color:var(--theme-accent)}
+
+:root[data-theme="light"] {accent-color:var(--theme-accent)}
+:root[data-theme="light"] #harness-manager {
+  --hm-on:#396b9d;--hm-selected:var(--theme-selected);--hm-selected-text:var(--theme-link)
+}
+:root[data-theme="light"] :is(#harness-manager>header,.hm-icon) {background:#35597b;color:white}
+:root[data-theme="light"] #harness-manager button[data-harness-close]:hover {background:#486d90}
+:root[data-theme="light"] #ai-chat-form {border-color:var(--theme-line)}
+:root[data-theme="light"] :is(#room-navigation .side-head h2,.ai-screen-label,.eyebrow) {color:var(--theme-muted)}
+:root[data-theme="light"] #ai-chat-resize:is(:hover,:focus-visible) {background:var(--theme-selected)}
+
+.classroom-theme-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: .875rem;
+  width: 100%;
+}
+.classroom-theme-control select {
+  max-width: 65%;
+  font: inherit;
+  padding: .35rem .6rem;
+}
